@@ -14,7 +14,7 @@ public class Main {
     //    static String STRATEGY =  "FIFO";
 
     public static void main(String[] args) {
-        String workloadPath = "sampleWorkload.csv";
+        String workloadPath = "src/resources/data/workload_small.json";
 
         System.out.println("Starting CloudSim Plus Simulation. Strategy: " + STRATEGY);
 
@@ -29,7 +29,7 @@ public class Main {
             broker = new DatacenterBrokerSimple(simulation);
         }
         
-        broker.submitVmList(VmFactory.createVms(2));
+        broker.submitVmList(VmFactory.createVms(20));
         
         // Load cloudlets from CSV file
         List<Cloudlet> cloudlets = CloudletReader.readCloudlets(workloadPath);
