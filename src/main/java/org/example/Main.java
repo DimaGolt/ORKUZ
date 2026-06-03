@@ -11,7 +11,7 @@ import java.util.List;
 public class Main {
 
     static String STRATEGY =  "SJF";
-    //    static String STRATEGY =  "FIFO";
+//    static String STRATEGY =  "FIFO";
 
     public static void main(String[] args) {
         String workloadPath = "src/resources/data/workload_small.json";

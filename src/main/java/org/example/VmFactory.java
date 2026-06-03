@@ -12,7 +12,7 @@ public class VmFactory {
         List<Vm> list = new ArrayList<>();
         for (int i = 0; i < count; i++) {
             long mips = Config.VM_MIPS + (i % 3) * 500; 
-            
+
             Vm vm = new VmSimple(mips, Config.VM_PES);
             vm.setRam(Config.VM_RAM)
               .setBw(Config.VM_BW)

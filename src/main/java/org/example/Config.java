@@ -2,9 +2,9 @@ package org.example;
 
 public class Config {
     // Host Config
-    public static final int HOST_PES = 4;
-    public static final long HOST_MIPS = 1000;
-    public static final int HOST_RAM = 1024;
+    public static final int HOST_PES = 8;
+    public static final long HOST_MIPS = 3000;
+    public static final int HOST_RAM = 4096;
     public static final long HOST_BW = 10000;
     public static final long HOST_STORAGE = 1000000;
 

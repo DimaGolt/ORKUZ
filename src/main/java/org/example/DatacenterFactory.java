@@ -14,7 +14,7 @@ public class DatacenterFactory {
     public static void createDatacenter(CloudSimPlus simulation) {
         List<Host> hostList = new ArrayList<>();
         
-        for (int h = 0; h < 5; h++) {
+        for (int h = 0; h < 10; h++) {
             List<Pe> peList = new ArrayList<>();
             for (int i = 0; i < Config.HOST_PES; i++) {
                 peList.add(new PeSimple(Config.HOST_MIPS));
