@@ -13,14 +13,15 @@ import java.util.List;
 public class DatacenterFactory {
     public static void createDatacenter(CloudSimPlus simulation) {
         List<Host> hostList = new ArrayList<>();
-        List<Pe> peList = new ArrayList<>();
-
-        for (int i = 0; i < Config.HOST_PES; i++) {
-            peList.add(new PeSimple(Config.HOST_MIPS));
+        
+        for (int h = 0; h < 5; h++) {
+            List<Pe> peList = new ArrayList<>();
+            for (int i = 0; i < Config.HOST_PES; i++) {
+                peList.add(new PeSimple(Config.HOST_MIPS));
+            }
+            Host host = new HostSimple(Config.HOST_RAM, Config.HOST_BW, Config.HOST_STORAGE, peList);
+            hostList.add(host);
         }
-
-        Host host = new HostSimple(Config.HOST_RAM, Config.HOST_BW, Config.HOST_STORAGE, peList);
-        hostList.add(host);
 
         new DatacenterSimple(simulation, hostList);
     }

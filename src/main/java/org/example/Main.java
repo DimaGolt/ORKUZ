@@ -10,13 +10,14 @@ import java.util.List;
 
 public class Main {
 
-    static String STRATEGY =  "FIFO";
+    static String STRATEGY =  "SJF";
     //    static String STRATEGY =  "FIFO";
 
     public static void main(String[] args) {
         String workloadPath = "src/resources/data/workload_small.json";
 
-        System.out.println("Starting CloudSim Plus Simulation. Strategy: " + STRATEGY);
+        System.out.println("Starting CloudSim Plus Simulation.");
+        System.out.println("Strategy: " + STRATEGY);
 
         CloudSimPlus simulation = new CloudSimPlus();
 
@@ -31,13 +32,24 @@ public class Main {
         
         broker.submitVmList(VmFactory.createVms(20));
         
-        // Load cloudlets from CSV file
         List<Cloudlet> cloudlets = CloudletReader.readCloudlets(workloadPath);
         broker.submitCloudletList(cloudlets);
 
         simulation.start();
 
-        new CloudletsTableBuilder(broker.getCloudletFinishedList()).build();
+        final List<Cloudlet> finishedList = broker.getCloudletFinishedList();
+        new CloudletsTableBuilder(finishedList).build();
+
+        double makespan = finishedList.stream()
+                .mapToDouble(Cloudlet::getFinishTime)
+                .max()
+                .orElse(0);
+
+        System.out.println("\n--- SIMULATION SUMMARY ---");
+        System.out.println("Strategy: " + STRATEGY);
+        System.out.println("Cloudlets finished: " + finishedList.size());
+        System.out.printf("Makespan: %.2f seconds\n", makespan);
+        System.out.println("--------------------------\n");
 
         System.out.println("Simulation finished.");
     }
