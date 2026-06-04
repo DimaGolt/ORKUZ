@@ -11,11 +11,20 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Utility to read cloudlets from json file.
+ */
 public class CloudletReader {
 
     private static final double CPU_TO_MI_FACTOR = 1000000.0;
     private static final int MAX_CLOUDLETS = 1000;
 
+    /**
+     * Reads workload file and returns list of Cloudlets.
+     *
+     * @param filePath path to the file
+     * @return list of read Cloudlets
+     */
     public static List<Cloudlet> readCloudlets(String filePath) {
         List<Cloudlet> cloudletList = new ArrayList<>();
 

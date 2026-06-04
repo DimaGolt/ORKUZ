@@ -10,7 +10,16 @@ import org.cloudsimplus.resources.PeSimple;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Factory class to create Datacenter.
+ */
 public class DatacenterFactory {
+    
+    /**
+     * Creates a datacenter with hosts and PEs.
+     *
+     * @param simulation the simulation instance
+     */
     public static void createDatacenter(CloudSimPlus simulation) {
         List<Host> hostList = new ArrayList<>();
         
